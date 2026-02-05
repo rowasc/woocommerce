@@ -132,13 +132,13 @@ class PushNotifications {
 				&& $proxy->get_instance_of( JetpackConnectionManager::class )->is_connected()
 			);
 		} catch ( Exception $e ) {
-			$logger = wc_get_container()->get( LegacyProxy::class )->call_function( 'wc_get_logger' );
-
-			if ( $logger instanceof WC_Logger ) {
-				$logger->error(
-					'Error determining if PushNotifications feature should be enabled: ' . $e->getMessage()
+			wc_get_container()
+				->get( LegacyProxy::class )
+				->call_function( 'wc_get_logger' )
+				->error(
+					'Error determining if PushNotifications feature should be enabled: ' . $e->getMessage(),
+					array( 'source' => static::FEATURE_NAME )
 				);
-			}
 
 			$this->enabled = false;
 		}

@@ -26,8 +26,10 @@ class PushTokensDataStore {
 	const SUPPORTED_META = array(
 		'origin',
 		'device_uuid',
+		'device_locale',
 		'token',
 		'platform',
+		'metadata',
 	);
 
 	/**
@@ -111,6 +113,13 @@ class PushTokensDataStore {
 		$push_token->set_device_uuid( $meta['device_uuid'] ?? null );
 		$push_token->set_platform( $meta['platform'] );
 		$push_token->set_origin( $meta['origin'] );
+
+		/**
+		 * These were added after the other meta, so these defaults support
+		 * updating existing tokens that don't have these values.
+		 */
+		$push_token->set_device_locale( $meta['device_locale'] ?? PushToken::DEFAULT_DEVICE_LOCALE );
+		$push_token->set_metadata( $meta['metadata'] ?? '{}' );
 
 		return $push_token;
 	}
@@ -272,12 +281,18 @@ class PushTokensDataStore {
 			) {
 				return new PushToken(
 					array(
-						'id'          => $post_id,
-						'user_id'     => $user_id,
-						'token'       => $meta['token'],
-						'device_uuid' => $meta['device_uuid'] ?? null,
-						'platform'    => $meta['platform'],
-						'origin'      => $meta['origin'],
+						'id'            => $post_id,
+						'user_id'       => $user_id,
+						'token'         => $meta['token'],
+						'device_uuid'   => $meta['device_uuid'] ?? null,
+						'platform'      => $meta['platform'],
+						'origin'        => $meta['origin'],
+						/**
+						 * These were added after the other meta, so these defaults support
+						 * updating existing tokens that don't have these values.
+						 */
+						'device_locale' => $meta['device_locale'] ?? PushToken::DEFAULT_DEVICE_LOCALE,
+						'metadata'      => $meta['metadata'] ?? '{}',
 					)
 				);
 			}
@@ -322,10 +337,12 @@ class PushTokensDataStore {
 	private function build_meta_array_from_token( PushToken $push_token ) {
 		return array_filter(
 			array(
-				'platform'    => $push_token->get_platform(),
-				'token'       => $push_token->get_token(),
-				'device_uuid' => $push_token->get_device_uuid(),
-				'origin'      => $push_token->get_origin(),
+				'platform'      => $push_token->get_platform(),
+				'token'         => $push_token->get_token(),
+				'device_uuid'   => $push_token->get_device_uuid(),
+				'device_locale' => $push_token->get_device_locale(),
+				'origin'        => $push_token->get_origin(),
+				'metadata'      => $push_token->get_metadata(),
 			)
 		);
 	}

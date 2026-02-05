@@ -109,14 +109,18 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$this->mock_jetpack_connection_manager_is_connected( true );
 
-		$token_value = str_repeat( 'a', 64 );
-		$device_uuid = 'test-device-uuid-123';
+		$token_value   = str_repeat( 'a', 64 );
+		$device_uuid   = 'test-device-uuid-123';
+		$device_locale = 'en_GB';
+		$metadata      = '{"app_version":"1.0.0"}';
 
 		$request = new WP_REST_Request( 'POST', '/wc-push-notifications/push-tokens' );
 		$request->set_param( 'token', $token_value );
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', $device_uuid );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', $device_locale );
+		$request->set_param( 'metadata', $metadata );
 
 		$response = $this->server->dispatch( $request );
 
@@ -134,7 +138,9 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 			$token_value,
 			PushToken::PLATFORM_APPLE,
 			$device_uuid,
-			PushToken::ORIGIN_WOOCOMMERCE_IOS
+			PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			$device_locale,
+			$metadata
 		);
 	}
 
@@ -146,14 +152,18 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$this->mock_jetpack_connection_manager_is_connected( true );
 
-		$token_value = 'test_android_token_123';
-		$device_uuid = 'test-device-uuid-456';
+		$token_value   = 'test_android_token_123';
+		$device_uuid   = 'test-device-uuid-456';
+		$device_locale = 'de_DE';
+		$metadata      = '{"app_version":"2.0.0"}';
 
 		$request = new WP_REST_Request( 'POST', '/wc-push-notifications/push-tokens' );
 		$request->set_param( 'token', $token_value );
 		$request->set_param( 'platform', PushToken::PLATFORM_ANDROID );
 		$request->set_param( 'device_uuid', $device_uuid );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_ANDROID );
+		$request->set_param( 'device_locale', $device_locale );
+		$request->set_param( 'metadata', $metadata );
 
 		$response = $this->server->dispatch( $request );
 
@@ -171,7 +181,9 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 			$token_value,
 			PushToken::PLATFORM_ANDROID,
 			$device_uuid,
-			PushToken::ORIGIN_WOOCOMMERCE_ANDROID
+			PushToken::ORIGIN_WOOCOMMERCE_ANDROID,
+			$device_locale,
+			$metadata
 		);
 	}
 
@@ -193,6 +205,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'device-1' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -208,6 +222,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'device-2' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'fr_FR' );
+		$request->set_param( 'metadata', '{"updated":true}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -226,7 +242,9 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 			$token_value,
 			PushToken::PLATFORM_APPLE,
 			'device-2',
-			PushToken::ORIGIN_WOOCOMMERCE_IOS
+			PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'fr_FR',
+			'{"updated":true}'
 		);
 	}
 
@@ -249,6 +267,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', $device_uuid );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -264,6 +284,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', $device_uuid );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -295,6 +317,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -318,6 +342,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -338,6 +364,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -363,6 +391,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'test-device-uuid-nonhex' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -386,6 +416,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'test-device-uuid-short' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -410,6 +442,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_ANDROID );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_ANDROID );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -434,6 +468,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_ANDROID );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_ANDROID );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -457,6 +493,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'token', 'not-valid-json' );
 		$request->set_param( 'platform', PushToken::PLATFORM_BROWSER );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -487,6 +525,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'token', $token );
 		$request->set_param( 'platform', PushToken::PLATFORM_BROWSER );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -520,6 +560,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'token', $token );
 		$request->set_param( 'platform', PushToken::PLATFORM_BROWSER );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -543,6 +585,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -566,6 +610,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'token', str_repeat( 'a', 64 ) );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -589,6 +635,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'token', str_repeat( 'a', 64 ) );
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -613,6 +661,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', 'windows' );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -636,6 +686,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'token', str_repeat( 'a', 64 ) );
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -659,6 +711,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'test-device-uuid' );
 		$request->set_param( 'origin', 'development' );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -667,6 +721,109 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$data = $response->get_data();
 
 		$this->assertEquals( 'rest_invalid_param', $data['code'] );
+	}
+
+	/**
+	 * @testdox Test it cannot create a push token without required device_locale
+	 * parameter.
+	 */
+	public function test_it_cannot_create_push_token_with_a_missing_device_locale() {
+		wp_set_current_user( $this->user_id );
+
+		$this->mock_jetpack_connection_manager_is_connected( true );
+
+		$request = new WP_REST_Request( 'POST', '/wc-push-notifications/push-tokens' );
+		$request->set_param( 'token', str_repeat( 'a', 64 ) );
+		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
+		$request->set_param( 'device_uuid', 'test-device-uuid' );
+		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'metadata', '{}' );
+
+		$response = $this->server->dispatch( $request );
+
+		$this->assertEquals( WP_Http::BAD_REQUEST, $response->get_status() );
+
+		$data = $response->get_data();
+
+		$this->assertEquals( 'rest_missing_callback_param', $data['code'] );
+	}
+
+	/**
+	 * @testdox Test it cannot create a push token with invalid device_locale
+	 * format.
+	 */
+	public function test_it_cannot_create_push_token_with_invalid_device_locale_format() {
+		wp_set_current_user( $this->user_id );
+
+		$this->mock_jetpack_connection_manager_is_connected( true );
+
+		$request = new WP_REST_Request( 'POST', '/wc-push-notifications/push-tokens' );
+		$request->set_param( 'token', str_repeat( 'a', 64 ) );
+		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
+		$request->set_param( 'device_uuid', 'test-device-uuid' );
+		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'invalid-locale' );
+		$request->set_param( 'metadata', '{}' );
+
+		$response = $this->server->dispatch( $request );
+
+		$this->assertEquals( WP_Http::BAD_REQUEST, $response->get_status() );
+
+		$data = $response->get_data();
+
+		$this->assertEquals( 'woocommerce_invalid_data', $data['code'] );
+		$this->assertStringContainsString( 'Invalid device locale format', $data['message'] );
+	}
+
+	/**
+	 * @testdox Test it cannot create a push token without required metadata
+	 * parameter.
+	 */
+	public function test_it_cannot_create_push_token_with_a_missing_metadata() {
+		wp_set_current_user( $this->user_id );
+
+		$this->mock_jetpack_connection_manager_is_connected( true );
+
+		$request = new WP_REST_Request( 'POST', '/wc-push-notifications/push-tokens' );
+		$request->set_param( 'token', str_repeat( 'a', 64 ) );
+		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
+		$request->set_param( 'device_uuid', 'test-device-uuid' );
+		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+
+		$response = $this->server->dispatch( $request );
+
+		$this->assertEquals( WP_Http::BAD_REQUEST, $response->get_status() );
+
+		$data = $response->get_data();
+
+		$this->assertEquals( 'rest_missing_callback_param', $data['code'] );
+	}
+
+	/**
+	 * @testdox Test it cannot create a push token with invalid metadata JSON.
+	 */
+	public function test_it_cannot_create_push_token_with_invalid_metadata_json() {
+		wp_set_current_user( $this->user_id );
+
+		$this->mock_jetpack_connection_manager_is_connected( true );
+
+		$request = new WP_REST_Request( 'POST', '/wc-push-notifications/push-tokens' );
+		$request->set_param( 'token', str_repeat( 'a', 64 ) );
+		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
+		$request->set_param( 'device_uuid', 'test-device-uuid' );
+		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', 'not valid json' );
+
+		$response = $this->server->dispatch( $request );
+
+		$this->assertEquals( WP_Http::BAD_REQUEST, $response->get_status() );
+
+		$data = $response->get_data();
+
+		$this->assertEquals( 'woocommerce_invalid_data', $data['code'] );
+		$this->assertStringContainsString( 'Invalid metadata JSON', $data['message'] );
 	}
 
 	/**
@@ -681,11 +838,13 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		 * Create a token first.
 		 */
 		$data = array(
-			'user_id'     => $this->user_id,
-			'token'       => str_repeat( 'a', 64 ),
-			'platform'    => PushToken::PLATFORM_APPLE,
-			'device_uuid' => 'device-to-delete',
-			'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'user_id'       => $this->user_id,
+			'token'         => str_repeat( 'a', 64 ),
+			'platform'      => PushToken::PLATFORM_APPLE,
+			'device_uuid'   => 'device-to-delete',
+			'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'device_locale' => 'en_US',
+			'metadata'      => '{}',
 		);
 
 		$data_store = wc_get_container()->get( PushTokensDataStore::class );
@@ -740,11 +899,13 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		 * Create a token for another shop manager.
 		 */
 		$data = array(
-			'user_id'     => $this->other_shop_manager_id,
-			'token'       => str_repeat( 'a', 64 ),
-			'platform'    => PushToken::PLATFORM_APPLE,
-			'device_uuid' => 'device-other-user',
-			'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'user_id'       => $this->other_shop_manager_id,
+			'token'         => str_repeat( 'a', 64 ),
+			'platform'      => PushToken::PLATFORM_APPLE,
+			'device_uuid'   => 'device-other-user',
+			'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'device_locale' => 'en_US',
+			'metadata'      => '{}',
 		);
 
 		$data_store = wc_get_container()->get( PushTokensDataStore::class );
@@ -794,11 +955,13 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 	 */
 	public function test_it_returns_500_when_wp_delete_post_fails() {
 		$data = array(
-			'user_id'     => $this->user_id,
-			'token'       => str_repeat( 'a', 64 ),
-			'platform'    => PushToken::PLATFORM_APPLE,
-			'device_uuid' => 'device-delete-fail',
-			'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'user_id'       => $this->user_id,
+			'token'         => str_repeat( 'a', 64 ),
+			'platform'      => PushToken::PLATFORM_APPLE,
+			'device_uuid'   => 'device-delete-fail',
+			'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'device_locale' => 'en_US',
+			'metadata'      => '{}',
 		);
 
 		$data_store = wc_get_container()->get( PushTokensDataStore::class );
@@ -811,19 +974,17 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		add_filter( 'pre_delete_post', '__return_false' );
 
-		try {
-			$request  = new WP_REST_Request( 'DELETE', '/wc-push-notifications/push-tokens/' . $token_id );
-			$response = $this->server->dispatch( $request );
+		$request  = new WP_REST_Request( 'DELETE', '/wc-push-notifications/push-tokens/' . $token_id );
+		$response = $this->server->dispatch( $request );
 
-			$this->assertEquals( WP_Http::INTERNAL_SERVER_ERROR, $response->get_status() );
+		$this->assertEquals( WP_Http::INTERNAL_SERVER_ERROR, $response->get_status() );
 
-			$data = $response->get_data();
+		$data = $response->get_data();
 
-			$this->assertEquals( 'woocommerce_internal_error', $data['code'] );
-			$this->assertEquals( 'Internal server error', $data['message'] );
-		} finally {
-			remove_filter( 'pre_delete_post', '__return_false' );
-		}
+		$this->assertEquals( 'woocommerce_internal_error', $data['code'] );
+		$this->assertEquals( 'Internal server error', $data['message'] );
+
+		remove_filter( 'pre_delete_post', '__return_false' );
 	}
 
 	/**
@@ -907,6 +1068,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', str_repeat( 'a', 256 ) );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -932,6 +1095,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$request->set_param( 'platform', PushToken::PLATFORM_APPLE );
 		$request->set_param( 'device_uuid', 'invalid device uuid with spaces' );
 		$request->set_param( 'origin', PushToken::ORIGIN_WOOCOMMERCE_IOS );
+		$request->set_param( 'device_locale', 'en_US' );
+		$request->set_param( 'metadata', '{}' );
 
 		$response = $this->server->dispatch( $request );
 
@@ -958,6 +1123,8 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertArrayHasKey( 'platform', $schema['properties'] );
 		$this->assertArrayHasKey( 'device_uuid', $schema['properties'] );
 		$this->assertArrayHasKey( 'origin', $schema['properties'] );
+		$this->assertArrayHasKey( 'device_locale', $schema['properties'] );
+		$this->assertArrayHasKey( 'metadata', $schema['properties'] );
 		$this->assertArrayHasKey( 'enum', $schema['properties']['platform'] );
 		$this->assertArrayHasKey( 'enum', $schema['properties']['origin'] );
 
@@ -965,11 +1132,15 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertArrayNotHasKey( 'validate_callback', $schema['properties']['platform'] );
 		$this->assertArrayNotHasKey( 'validate_callback', $schema['properties']['device_uuid'] );
 		$this->assertArrayNotHasKey( 'validate_callback', $schema['properties']['origin'] );
+		$this->assertArrayNotHasKey( 'validate_callback', $schema['properties']['device_locale'] );
+		$this->assertArrayNotHasKey( 'validate_callback', $schema['properties']['metadata'] );
 
 		$this->assertEquals( 'string', $schema['properties']['token']['type'] );
 		$this->assertEquals( 'string', $schema['properties']['platform']['type'] );
 		$this->assertEquals( 'string', $schema['properties']['device_uuid']['type'] );
 		$this->assertEquals( 'string', $schema['properties']['origin']['type'] );
+		$this->assertEquals( 'string', $schema['properties']['device_locale']['type'] );
+		$this->assertEquals( 'string', $schema['properties']['metadata']['type'] );
 
 		$this->assertEquals(
 			PushToken::PLATFORMS,
@@ -1043,10 +1214,10 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Test convert_exception_to_wp_error correctly handles any non-500
+	 * @testdox Test convert_exception_to_wp_error correctly handles any
 	 * WC_Data_Exception.
 	 */
-	public function test_it_handles_any_non_500_wc_data_exception() {
+	public function test_it_handles_any_wc_data_exception() {
 		$controller = new PushTokenRestController();
 		$exception  = new WC_Data_Exception(
 			'custom_error_code',
@@ -1064,30 +1235,6 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertEquals( 'custom_error_code', $result->get_error_code() );
 		$this->assertEquals( 'Custom error message.', $result->get_error_message() );
 		$this->assertEquals( WP_Http::FORBIDDEN, $result->get_error_data()['status'] );
-	}
-
-	/**
-	 * @testdox Test convert_exception_to_wp_error correctly handles a 500
-	 * WC_Data_Exception.
-	 */
-	public function test_it_handles_a_500_wc_data_exception() {
-		$controller = new PushTokenRestController();
-		$exception  = new WC_Data_Exception(
-			'custom_error_code',
-			'Custom error message.',
-			WP_Http::INTERNAL_SERVER_ERROR
-		);
-
-		$reflection = new ReflectionClass( $controller );
-		$method     = $reflection->getMethod( 'convert_exception_to_wp_error' );
-		$method->setAccessible( true );
-
-		$result = $method->invoke( $controller, $exception );
-
-		$this->assertInstanceOf( WP_Error::class, $result );
-		$this->assertEquals( 'woocommerce_internal_error', $result->get_error_code() );
-		$this->assertEquals( 'Internal server error', $result->get_error_message() );
-		$this->assertEquals( WP_Http::INTERNAL_SERVER_ERROR, $result->get_error_data()['status'] );
 	}
 
 	/**
@@ -1154,12 +1301,14 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 	/**
 	 * Asserts that a push token was persisted correctly in the database.
 	 *
-	 * @param int    $post_id     The post ID to check.
-	 * @param int    $user_id     The expected user ID (post_author).
-	 * @param string $token       The expected token value.
-	 * @param string $platform    The expected platform.
-	 * @param string $device_uuid The expected device UUID.
-	 * @param string $origin      The expected origin.
+	 * @param int    $post_id       The post ID to check.
+	 * @param int    $user_id       The expected user ID (post_author).
+	 * @param string $token         The expected token value.
+	 * @param string $platform      The expected platform.
+	 * @param string $device_uuid   The expected device UUID.
+	 * @param string $origin        The expected origin.
+	 * @param string $device_locale The expected device locale.
+	 * @param string $metadata      The expected metadata.
 	 */
 	private function assert_token_was_persisted(
 		int $post_id,
@@ -1167,7 +1316,9 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		string $token,
 		string $platform,
 		string $device_uuid,
-		string $origin
+		string $origin,
+		string $device_locale = 'en_US',
+		string $metadata = '{}'
 	) {
 		global $wpdb;
 
@@ -1191,5 +1342,7 @@ class PushTokenRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertEquals( $platform, $meta['platform'] );
 		$this->assertEquals( $device_uuid, $meta['device_uuid'] );
 		$this->assertEquals( $origin, $meta['origin'] );
+		$this->assertEquals( $device_locale, $meta['device_locale'] );
+		$this->assertEquals( $metadata, $meta['metadata'] );
 	}
 }

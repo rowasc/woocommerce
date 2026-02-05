@@ -48,16 +48,20 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 		$data_store = new PushTokensDataStore();
 
 		$data = array(
-			'user_id'     => 1,
-			'token'       => 'test_token_12345',
-			'platform'    => PushToken::PLATFORM_APPLE,
-			'device_uuid' => 'device-uuid-123',
-			'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'user_id'       => 1,
+			'token'         => 'test_token_12345',
+			'platform'      => PushToken::PLATFORM_APPLE,
+			'device_uuid'   => 'device-uuid-123',
+			'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'device_locale' => 'fr_FR',
+			'metadata'      => '{"app_version":"2.0.0"}',
 		);
 
 		$push_token = $data_store->create( $data );
 
 		$this->assertNotNull( $push_token->get_id() );
+		$this->assertEquals( 'fr_FR', $push_token->get_device_locale() );
+		$this->assertEquals( '{"app_version":"2.0.0"}', $push_token->get_metadata() );
 		$this->assert_push_token_in_db( $push_token );
 
 		$post = get_post( $push_token->get_id() );
@@ -79,6 +83,8 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 		$this->assertEquals( $original_push_token->get_token(), $read_push_token->get_token() );
 		$this->assertEquals( $original_push_token->get_device_uuid(), $read_push_token->get_device_uuid() );
 		$this->assertEquals( $original_push_token->get_origin(), $read_push_token->get_origin() );
+		$this->assertEquals( $original_push_token->get_device_locale(), $read_push_token->get_device_locale() );
+		$this->assertEquals( $original_push_token->get_metadata(), $read_push_token->get_metadata() );
 	}
 
 	/**
@@ -99,6 +105,23 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 
 		$post = get_post( $push_token->get_id() );
 		$this->assertEquals( 'private', $post->post_status );
+	}
+
+	/**
+	 * @testdox Tests the update method can update device_locale and metadata.
+	 */
+	public function test_it_can_update_device_locale_and_metadata() {
+		$data_store = new PushTokensDataStore();
+		$push_token = $this->create_test_push_token();
+
+		$push_token->set_device_locale( 'de_DE' );
+		$push_token->set_metadata( '{"app_version":"3.0.0"}' );
+		$data_store->update( $push_token );
+
+		$updated_token = $data_store->read( $push_token->get_id() );
+
+		$this->assertEquals( 'de_DE', $updated_token->get_device_locale() );
+		$this->assertEquals( '{"app_version":"3.0.0"}', $updated_token->get_metadata() );
 	}
 
 	/**
@@ -427,6 +450,8 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 				'platform'    => PushToken::PLATFORM_BROWSER,
 				'device_uuid' => null,
 				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'en_US',
+				'metadata'      => '{}',
 			)
 		);
 
@@ -440,6 +465,8 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 				'platform'    => PushToken::PLATFORM_BROWSER,
 				'device_uuid' => null,
 				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'en_US',
+				'metadata'      => '{}',
 			)
 		);
 
@@ -572,10 +599,12 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 		$data_store = new PushTokensDataStore();
 
 		$data = array(
-			'user_id'  => 1,
-			'token'    => '{"endpoint":"https://example.com/push","keys":{"auth":"test","p256dh":"test"}}',
-			'platform' => PushToken::PLATFORM_BROWSER,
-			'origin'   => PushToken::ORIGIN_BROWSER,
+			'user_id'       => 1,
+			'token'         => '{"endpoint":"https://example.com/push","keys":{"auth":"test","p256dh":"test"}}',
+			'platform'      => PushToken::PLATFORM_BROWSER,
+			'origin'        => PushToken::ORIGIN_BROWSER,
+			'device_locale' => 'en_US',
+			'metadata'      => '{}',
 		);
 
 		$push_token = $data_store->create( $data );
@@ -593,6 +622,75 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 	}
 
 	/**
+	 * @testdox Tests that legacy tokens without device_locale and metadata can
+	 * be read with default values.
+	 */
+	public function test_it_can_read_legacy_token_without_device_locale_and_metadata() {
+		$data_store = new PushTokensDataStore();
+
+		/**
+		 * Create a token record directly in the database without device_locale
+		 * and metadata to simulate a legacy token.
+		 */
+		$post_id = wp_insert_post(
+			array(
+				'post_author' => 1,
+				'post_type'   => PushToken::POST_TYPE,
+				'post_status' => 'private',
+				'meta_input'  => array(
+					'platform'    => PushToken::PLATFORM_APPLE,
+					'token'       => 'legacy_token_123',
+					'device_uuid' => 'legacy-device-uuid',
+					'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				),
+			)
+		);
+
+		$read_token = $data_store->read( $post_id );
+
+		$this->assertEquals( $post_id, $read_token->get_id() );
+		$this->assertEquals( 'legacy_token_123', $read_token->get_token() );
+		$this->assertEquals( PushToken::DEFAULT_DEVICE_LOCALE, $read_token->get_device_locale() );
+		$this->assertEquals( '{}', $read_token->get_metadata() );
+	}
+
+	/**
+	 * @testdox Tests that legacy tokens can be updated and will receive
+	 * device_locale and metadata values.
+	 */
+	public function test_it_can_update_legacy_token_with_device_locale_and_metadata() {
+		$data_store = new PushTokensDataStore();
+
+		/**
+		 * Create a token record directly in the database without device_locale
+		 * and metadata to simulate a legacy token.
+		 */
+		$post_id = wp_insert_post(
+			array(
+				'post_author' => 1,
+				'post_type'   => PushToken::POST_TYPE,
+				'post_status' => 'private',
+				'meta_input'  => array(
+					'platform'    => PushToken::PLATFORM_APPLE,
+					'token'       => 'legacy_token_456',
+					'device_uuid' => 'legacy-device-uuid-456',
+					'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				),
+			)
+		);
+
+		$push_token = $data_store->read( $post_id );
+		$push_token->set_device_locale( 'es_ES' );
+		$push_token->set_metadata( '{"upgraded":true}' );
+		$data_store->update( $push_token );
+
+		$updated_token = $data_store->read( $post_id );
+
+		$this->assertEquals( 'es_ES', $updated_token->get_device_locale() );
+		$this->assertEquals( '{"upgraded":true}', $updated_token->get_metadata() );
+	}
+
+	/**
 	 * Creates a test push token and saves it to the database.
 	 *
 	 * @return PushToken The created push token object.
@@ -601,11 +699,13 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 		$data_store = new PushTokensDataStore();
 
 		$data = array(
-			'user_id'     => 1,
-			'token'       => 'test_token_' . wp_rand(),
-			'platform'    => PushToken::PLATFORM_APPLE,
-			'device_uuid' => 'test-device-uuid-' . wp_rand(),
-			'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'user_id'       => 1,
+			'token'         => 'test_token_' . wp_rand(),
+			'platform'      => PushToken::PLATFORM_APPLE,
+			'device_uuid'   => 'test-device-uuid-' . wp_rand(),
+			'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+			'device_locale' => 'en_US',
+			'metadata'      => '{"app_version":"1.0.0"}',
 		);
 
 		return $data_store->create( $data );
@@ -623,14 +723,18 @@ class PushTokensDataStoreTest extends WC_Unit_Test_Case {
 		$this->assertEquals( PushToken::POST_TYPE, $post->post_type );
 		$this->assertEquals( $push_token->get_user_id(), $post->post_author );
 
-		$platform    = get_post_meta( $push_token->get_id(), 'platform', true );
-		$token       = get_post_meta( $push_token->get_id(), 'token', true );
-		$device_uuid = get_post_meta( $push_token->get_id(), 'device_uuid', true );
-		$origin      = get_post_meta( $push_token->get_id(), 'origin', true );
+		$platform      = get_post_meta( $push_token->get_id(), 'platform', true );
+		$token         = get_post_meta( $push_token->get_id(), 'token', true );
+		$device_uuid   = get_post_meta( $push_token->get_id(), 'device_uuid', true );
+		$origin        = get_post_meta( $push_token->get_id(), 'origin', true );
+		$device_locale = get_post_meta( $push_token->get_id(), 'device_locale', true );
+		$metadata      = get_post_meta( $push_token->get_id(), 'metadata', true );
 
 		$this->assertEquals( $push_token->get_platform(), $platform );
 		$this->assertEquals( $push_token->get_token(), $token );
 		$this->assertEquals( $push_token->get_device_uuid(), $device_uuid );
 		$this->assertEquals( $push_token->get_origin(), $origin );
+		$this->assertEquals( $push_token->get_device_locale(), $device_locale );
+		$this->assertEquals( $push_token->get_metadata(), $metadata );
 	}
 }

@@ -70,11 +70,13 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_can_be_created_when_all_fields_are_set_except_id() {
 		$push_token = new PushToken(
 			array(
-				'user_id'     => 1,
-				'token'       => 'test_token',
-				'device_uuid' => 'test-device-uuid',
-				'platform'    => PushToken::PLATFORM_APPLE,
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -87,12 +89,14 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_created_when_id_is_set() {
 		$push_token = new PushToken(
 			array(
-				'id'          => 1,
-				'user_id'     => 1,
-				'token'       => 'test_token',
-				'device_uuid' => 'test-device-uuid',
-				'platform'    => PushToken::PLATFORM_APPLE,
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'id'            => 1,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -105,10 +109,12 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_created_when_user_id_is_missing() {
 		$push_token = new PushToken(
 			array(
-				'token'       => 'test_token',
-				'device_uuid' => 'test-device-uuid',
-				'platform'    => PushToken::PLATFORM_APPLE,
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -121,10 +127,12 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_created_when_platform_is_missing() {
 		$push_token = new PushToken(
 			array(
-				'user_id'     => 1,
-				'token'       => 'test_token',
-				'device_uuid' => 'test-device-uuid',
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -137,10 +145,12 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_created_when_token_is_missing() {
 		$push_token = new PushToken(
 			array(
-				'user_id'     => 1,
-				'device_uuid' => 'test-device-uuid',
-				'platform'    => PushToken::PLATFORM_APPLE,
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'user_id'       => 1,
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -153,10 +163,12 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_created_when_device_uuid_is_missing() {
 		$push_token = new PushToken(
 			array(
-				'user_id'  => 1,
-				'token'    => 'test_token',
-				'platform' => PushToken::PLATFORM_APPLE,
-				'origin'   => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -170,12 +182,14 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_can_be_updated_when_all_fields_are_set() {
 		$push_token = new PushToken(
 			array(
-				'id'          => 1,
-				'user_id'     => 1,
-				'token'       => 'test_token',
-				'device_uuid' => 'test-device-uuid',
-				'platform'    => PushToken::PLATFORM_APPLE,
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'id'            => 1,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -188,11 +202,13 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_updated_when_id_is_not_set() {
 		$push_token = new PushToken(
 			array(
-				'user_id'     => 1,
-				'token'       => 'test_token',
-				'device_uuid' => 'test-device-uuid',
-				'platform'    => PushToken::PLATFORM_APPLE,
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -205,11 +221,13 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_updated_when_user_id_is_not_set() {
 		$push_token = new PushToken(
 			array(
-				'id'          => 1,
-				'token'       => 'test_token',
-				'device_uuid' => 'test-device-uuid',
-				'platform'    => PushToken::PLATFORM_APPLE,
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'id'            => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -222,11 +240,13 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_updated_when_platform_is_not_set() {
 		$push_token = new PushToken(
 			array(
-				'id'          => 1,
-				'user_id'     => 1,
-				'token'       => 'test_token',
-				'device_uuid' => 'test-device-uuid',
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'id'            => 1,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -239,11 +259,13 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_updated_when_device_uuid_is_not_set() {
 		$push_token = new PushToken(
 			array(
-				'id'       => 1,
-				'user_id'  => 1,
-				'token'    => 'test_token',
-				'platform' => PushToken::PLATFORM_APPLE,
-				'origin'   => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'id'            => 1,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -256,11 +278,13 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_updated_when_token_is_not_set() {
 		$push_token = new PushToken(
 			array(
-				'id'          => 1,
-				'user_id'     => 1,
-				'device_uuid' => 'test-device-uuid',
-				'platform'    => PushToken::PLATFORM_APPLE,
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'id'            => 1,
+				'user_id'       => 1,
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -316,6 +340,26 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	}
 
 	/**
+	 * @testdox Tests it's possible to set and get the device locale.
+	 */
+	public function test_it_can_get_and_set_device_locale() {
+		$push_token = new PushToken();
+		$push_token->set_device_locale( 'en_GB' );
+
+		$this->assertEquals( 'en_GB', $push_token->get_device_locale() );
+	}
+
+	/**
+	 * @testdox Tests it's possible to set and get the metadata.
+	 */
+	public function test_it_can_get_and_set_metadata() {
+		$push_token = new PushToken();
+		$push_token->set_metadata( '{"app_version":"1.0.0"}' );
+
+		$this->assertEquals( '{"app_version":"1.0.0"}', $push_token->get_metadata() );
+	}
+
+	/**
 	 * @testdox Tests it's possible to set device UUID to null.
 	 */
 	public function test_it_can_set_device_uuid_to_null() {
@@ -333,10 +377,12 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_can_be_created_for_browser_without_device_uuid() {
 		$push_token = new PushToken(
 			array(
-				'user_id'  => 1,
-				'token'    => 'test_token',
-				'platform' => PushToken::PLATFORM_BROWSER,
-				'origin'   => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'platform'      => PushToken::PLATFORM_BROWSER,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -350,11 +396,13 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_can_be_updated_for_browser_without_device_uuid() {
 		$push_token = new PushToken(
 			array(
-				'id'       => 1,
-				'user_id'  => 1,
-				'token'    => 'test_token',
-				'platform' => PushToken::PLATFORM_BROWSER,
-				'origin'   => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'id'            => 1,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'platform'      => PushToken::PLATFORM_BROWSER,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -367,10 +415,48 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_created_when_origin_is_missing() {
 		$push_token = new PushToken(
 			array(
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
+			)
+		);
+
+		$this->assertFalse( $push_token->can_be_created() );
+	}
+
+	/**
+	 * @testdox Tests can_be_created returns false when device_locale is missing.
+	 */
+	public function test_it_cannot_be_created_when_device_locale_is_missing() {
+		$push_token = new PushToken(
+			array(
 				'user_id'     => 1,
 				'token'       => 'test_token',
 				'device_uuid' => 'test-device-uuid',
 				'platform'    => PushToken::PLATFORM_APPLE,
+				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'metadata'    => '{}',
+			)
+		);
+
+		$this->assertFalse( $push_token->can_be_created() );
+	}
+
+	/**
+	 * @testdox Tests can_be_created returns false when metadata is missing.
+	 */
+	public function test_it_cannot_be_created_when_metadata_is_missing() {
+		$push_token = new PushToken(
+			array(
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'en_US',
 			)
 		);
 
@@ -383,11 +469,51 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_it_cannot_be_updated_when_origin_is_missing() {
 		$push_token = new PushToken(
 			array(
+				'id'            => 1,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
+			)
+		);
+
+		$this->assertFalse( $push_token->can_be_updated() );
+	}
+
+	/**
+	 * @testdox Tests can_be_updated returns false when device_locale is missing.
+	 */
+	public function test_it_cannot_be_updated_when_device_locale_is_missing() {
+		$push_token = new PushToken(
+			array(
 				'id'          => 1,
 				'user_id'     => 1,
 				'token'       => 'test_token',
 				'device_uuid' => 'test-device-uuid',
 				'platform'    => PushToken::PLATFORM_APPLE,
+				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'metadata'    => '{}',
+			)
+		);
+
+		$this->assertFalse( $push_token->can_be_updated() );
+	}
+
+	/**
+	 * @testdox Tests can_be_updated returns false when metadata is missing.
+	 */
+	public function test_it_cannot_be_updated_when_metadata_is_missing() {
+		$push_token = new PushToken(
+			array(
+				'id'            => 1,
+				'user_id'       => 1,
+				'token'         => 'test_token',
+				'device_uuid'   => 'test-device-uuid',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'en_US',
 			)
 		);
 
@@ -438,6 +564,61 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	}
 
 	/**
+	 * @testdox Tests set_device_locale accepts valid locale formats.
+	 */
+	public function test_it_accepts_valid_device_locale_formats() {
+		$push_token = new PushToken();
+
+		$push_token->set_device_locale( 'en_US' );
+		$this->assertEquals( 'en_US', $push_token->get_device_locale() );
+
+		$push_token->set_device_locale( 'fr_FR' );
+		$this->assertEquals( 'fr_FR', $push_token->get_device_locale() );
+
+		$push_token->set_device_locale( 'zh_CN' );
+		$this->assertEquals( 'zh_CN', $push_token->get_device_locale() );
+
+		$push_token->set_device_locale( 'pt_BR' );
+		$this->assertEquals( 'pt_BR', $push_token->get_device_locale() );
+	}
+
+	/**
+	 * @testdox Tests set_metadata accepts valid JSON.
+	 */
+	public function test_it_accepts_valid_metadata_json() {
+		$push_token = new PushToken();
+
+		$push_token->set_metadata( '{}' );
+		$this->assertEquals( '{}', $push_token->get_metadata() );
+
+		$push_token->set_metadata( '{"key":"value"}' );
+		$this->assertEquals( '{"key":"value"}', $push_token->get_metadata() );
+
+		$push_token->set_metadata( '{"nested":{"key":"value"},"array":[1,2,3]}' );
+		$this->assertEquals( '{"nested":{"key":"value"},"array":[1,2,3]}', $push_token->get_metadata() );
+	}
+
+	/**
+	 * @testdox Tests set_device_locale trims whitespace.
+	 */
+	public function test_it_trims_whitespace_from_device_locale() {
+		$push_token = new PushToken();
+		$push_token->set_device_locale( '  en_US  ' );
+
+		$this->assertEquals( 'en_US', $push_token->get_device_locale() );
+	}
+
+	/**
+	 * @testdox Tests set_metadata trims whitespace.
+	 */
+	public function test_it_trims_whitespace_from_metadata() {
+		$push_token = new PushToken();
+		$push_token->set_metadata( '  {"key":"value"}  ' );
+
+		$this->assertEquals( '{"key":"value"}', $push_token->get_metadata() );
+	}
+
+	/**
 	 * @testdox Tests set_user_id throws exception with zero.
 	 */
 	public function test_it_throws_exception_when_setting_user_id_to_zero() {
@@ -459,6 +640,66 @@ class PushTokenTest extends WC_Unit_Test_Case {
 		$this->expectExceptionMessage( 'User ID must be a positive integer.' );
 
 		$push_token->set_user_id( -1 );
+	}
+
+	/**
+	 * @testdox Tests set_device_locale throws exception with empty string.
+	 */
+	public function test_it_throws_exception_when_setting_empty_device_locale() {
+		$push_token = new PushToken();
+
+		$this->expectException( PushTokenInvalidDataException::class );
+		$this->expectExceptionMessage( 'Device locale cannot be empty.' );
+
+		$push_token->set_device_locale( '' );
+	}
+
+	/**
+	 * @testdox Tests set_device_locale throws exception with invalid format.
+	 */
+	public function test_it_throws_exception_when_setting_invalid_device_locale_format() {
+		$push_token = new PushToken();
+
+		$this->expectException( PushTokenInvalidDataException::class );
+		$this->expectExceptionMessage( 'Invalid device locale format.' );
+
+		$push_token->set_device_locale( 'invalid' );
+	}
+
+	/**
+	 * @testdox Tests set_device_locale throws exception with lowercase region.
+	 */
+	public function test_it_throws_exception_when_setting_device_locale_with_lowercase_region() {
+		$push_token = new PushToken();
+
+		$this->expectException( PushTokenInvalidDataException::class );
+		$this->expectExceptionMessage( 'Invalid device locale format.' );
+
+		$push_token->set_device_locale( 'en_gb' );
+	}
+
+	/**
+	 * @testdox Tests set_metadata throws exception with empty string.
+	 */
+	public function test_it_throws_exception_when_setting_empty_metadata() {
+		$push_token = new PushToken();
+
+		$this->expectException( PushTokenInvalidDataException::class );
+		$this->expectExceptionMessage( 'Metadata cannot be empty.' );
+
+		$push_token->set_metadata( '' );
+	}
+
+	/**
+	 * @testdox Tests set_metadata throws exception with invalid JSON.
+	 */
+	public function test_it_throws_exception_when_setting_invalid_metadata_json() {
+		$push_token = new PushToken();
+
+		$this->expectException( PushTokenInvalidDataException::class );
+		$this->expectExceptionMessage( 'Invalid metadata JSON.' );
+
+		$push_token->set_metadata( 'not valid json' );
 	}
 
 	/**
@@ -546,12 +787,14 @@ class PushTokenTest extends WC_Unit_Test_Case {
 	public function test_constructor_creates_token_with_all_properties() {
 		$push_token = new PushToken(
 			array(
-				'id'          => 123,
-				'user_id'     => 456,
-				'token'       => 'test_token_value',
-				'device_uuid' => 'device-uuid-123',
-				'platform'    => PushToken::PLATFORM_APPLE,
-				'origin'      => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'id'            => 123,
+				'user_id'       => 456,
+				'token'         => 'test_token_value',
+				'device_uuid'   => 'device-uuid-123',
+				'platform'      => PushToken::PLATFORM_APPLE,
+				'origin'        => PushToken::ORIGIN_WOOCOMMERCE_IOS,
+				'device_locale' => 'fr_FR',
+				'metadata'      => '{"app_version":"2.0.0"}',
 			)
 		);
 
@@ -561,6 +804,8 @@ class PushTokenTest extends WC_Unit_Test_Case {
 		$this->assertSame( 'device-uuid-123', $push_token->get_device_uuid() );
 		$this->assertSame( PushToken::PLATFORM_APPLE, $push_token->get_platform() );
 		$this->assertSame( PushToken::ORIGIN_WOOCOMMERCE_IOS, $push_token->get_origin() );
+		$this->assertSame( 'fr_FR', $push_token->get_device_locale() );
+		$this->assertSame( '{"app_version":"2.0.0"}', $push_token->get_metadata() );
 	}
 
 	/**
